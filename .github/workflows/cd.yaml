@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-and-test:
-    name: Pipeline test
+    name: Pipeline deploy
     runs-on: ubuntu-latest
 
     steps:
@@ -27,3 +27,6 @@ jobs:
 
       - name: Build project
         run: npm run build
+
+      - name: Deploy Vercel
+        run: npx vercel --prod --token ${{ secrets.VERCEL_TOKEN }}
