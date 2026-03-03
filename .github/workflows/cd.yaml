@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - development
 
 jobs:
   build-and-test:
@@ -28,5 +29,10 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Deploy Vercel
+      - name: Deploy Vercel Development
+        if: github.ref == 'refs/heads/development'
+        run: npx vercel --token ${{ secrets.VERCEL_TOKEN }} --yes
+
+      - name: Deploy Vercel Production
+        if: github.ref == 'refs/heads/main'
         run: npx vercel --prod --token ${{ secrets.VERCEL_TOKEN }} --yes
